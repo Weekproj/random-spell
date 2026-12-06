@@ -13,9 +13,8 @@ function moveStars() {
   newStar.className = "stars";
   newStar.style = `background-color: white; width: ${newStarSize}px; height: ${newStarSize}px; position: absolute; top: 0px; left: ${newStarLoc}px; border-radius: 50%`;
   document.body.appendChild(newStar);
-  //move stars
+  //move and kill stars
   stars.forEach(moveStar);
-  //kill stars
 }
   
 function moveStar(star) {
