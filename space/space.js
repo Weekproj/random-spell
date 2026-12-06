@@ -1,6 +1,18 @@
 //create star
 let stars = [];
-setInterval(moveStars,1);
+const queryString = window.location.search;
+const urlParams = new URLSearchParams(queryString);
+let starRate = urlParams.get('starRate');
+let yourSpeed = urlParams.get('yourSpeed');
+
+if (!starRate) {
+  starRate = 50;
+}
+if (!yourSpeed) {
+  yourSpeed = 30;
+}
+
+setInterval(moveStars,parseInt(starRate));
 function moveStars() {
   let VW = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
   let newStarLoc = Math.floor(Math.random() * VW);
@@ -27,7 +39,7 @@ function moveStar(star) {
     starInQuestion.remove();
     stars = stars.filter(e => e !== star);
   }
-  const speed = 7 - parseInt(style.getPropertyValue('width'));
+  const speed = parseInt(yourSpeed) - parseInt(style.getPropertyValue('width'));
   const newLocation = location + speed;
   starInQuestion.style.top=newLocation + "px";
 }
