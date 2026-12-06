@@ -1,6 +1,6 @@
 //create star
 let stars = [];
-setInterval(moveStars,50);
+setInterval(moveStars,1);
 function moveStars() {
   let VW = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
   let newStarLoc = Math.floor(Math.random() * VW);
@@ -27,7 +27,7 @@ function moveStar(star) {
     starInQuestion.remove();
     stars = stars.filter(e => e !== star);
   }
-  const speed = 30 - parseInt(style.getPropertyValue('width'));
+  const speed = 7 - parseInt(style.getPropertyValue('width'));
   const newLocation = location + speed;
   starInQuestion.style.top=newLocation + "px";
 }
